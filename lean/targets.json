@@ -24,6 +24,30 @@
           "value": "它把多项式幂的绝对系数和的任何根极限问题归结为计算单位圆上的最大值,并给出带显式前因子的、有限次数形式的 Baishanski 系数范数极限的自足版本。\n\n下界由三角不等式得出:多项式某次幂的系数绝对值之和不小于该幂在单位圆上的最大模,而后者等于多项式最大模的同次幂。上界方面,Parseval 恒等式表明该幂各系数模的平方和等于多项式的模的两倍指数次幂在单位圆上的平均值,它不超过最大模的两倍指数次幂;再对全部系数(个数为次数乘指数再加一)用 Cauchy–Schwarz 不等式,即知系数绝对值之和不超过该个数的平方根乘以最大模的相应次幂。非零多项式只有有限个零点,故最大模为正。由于该平方根开以指数为次数的方根后趋于 1,即得极限。"
         }
       },
+      "review": {
+        "boundary_cases": "$n=0$ included (both bounds equal 1). Constant nonzero $Q$ ($d=0$) is included: $L_n=M^n$. The zero polynomial is excluded.",
+        "correspondence": {
+          "conclusion": "$M>0$; $M^n\\le L_n\\le\\sqrt{dn+1}\\,M^n$ for all $n\\ge0$; $\\lim_{n\\to\\infty}L_n^{1/n}=M$.",
+          "correspondence": "The Lean statement quantifies over every nonzero Q : ℂ[X]. It takes d = natDegree, which equals the degree for nonzero Q, and defines M as the sSup of ‖Q.eval z‖ over the unit sphere. The sphere is compact and nonempty and the map is continuous, so this supremum is attained and equals the source's max_{|z|=1}|Q(z)|. L n = ∑_{k=0}^{d n} ‖(Q^n).coeff k‖ matches L_n, and the three conclusions (0 < M, the two-sided bounds with √(d n + 1) for every n ≥ 0, and the root limit) are exactly the Lemma's. The hypothesis Q ≠ 0 is the only assumption in the source; it is satisfiable and none is added. The constant case d = 0 is handled correctly (L_n = M^n).",
+          "definitions": "For a nonzero $Q\\in\\mathbb C[x]$ of degree $d$: $M=\\max_{|z|=1}|Q(z)|$ and $L_n=\\sum_{k=0}^{dn}|[x^k]Q(x)^n|$ (the $\\ell^1$ norm of the coefficient vector of $Q^n$).",
+          "hypotheses": "$Q\\ne0$.",
+          "reviewer": "site-review--XVa-PgvTMr8POZK2-il0mm8-Lt_xEpWH6YyNgMUM5s",
+          "scope": "Original curated target direct-4361168690fbcdeba22c2f40 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $Q\\in\\mathbb C[x]$ be a nonzero polynomial of degree $d$. Put $M=\\max_{|z|=1}|Q(z)|$ and $L_n=\\sum_{k=0}^{dn}|[x^k]Q(x)^n|$. Then $M>0$, and for every integer $n\\ge0$, $M^n\\le L_n\\le\\sqrt{dn+1}\\,M^n$. In particular $\\lim_{n\\to\\infty}L_n^{1/n}=M$."
+        },
+        "dependencies": "Compactness of the unit circle, finiteness of zeros of a nonzero polynomial, triangle inequality, Parseval's identity for trigonometric polynomials, Cauchy–Schwarz, $(dn+1)^{1/(2n)}\\to1$.",
+        "domains": "$Q$ a complex polynomial, $d\\in\\mathbb N$ its degree, $n\\in\\mathbb N$, $z\\in\\mathbb C$ with $|z|=1$.",
+        "evidence": {
+          "audit_sha256": "defc1959f95ae21351da01221967496264221bf260eb628a970ff90b74db0b7b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ba91419880af07dfef937fb5591b0dfd47583475553c590e7eee4912459839ce"
+        },
+        "nonvacuity": "Any nonzero polynomial, e.g. $Q=1+x-x^3$ (used in the main theorem) or $1+x-mx^2$ (Corollary cor:quadratic).",
+        "preparer": "site-publication-fe085a0a757085de570ab5c7247ec7f5ab643c48",
+        "reviewer": "site-review--XVa-PgvTMr8POZK2-il0mm8-Lt_xEpWH6YyNgMUM5s",
+        "source_sha256": "f745a578531bd9bc908fdad6d14763299d3b228eb471f94f51db7ef43a42d952",
+        "target_digest": "cd7f18bd9e86564f24e33be09e6cbba668df573aab08b63cae6b7e2c02d19ab6"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "fe085a0a757085de570ab5c7247ec7f5ab643c48",
         "sha256": "f745a578531bd9bc908fdad6d14763299d3b228eb471f94f51db7ef43a42d952"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cd7f18bd9e86564f24e33be09e6cbba668df573aab08b63cae6b7e2c02d19ab6"
     }
   }
