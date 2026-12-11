@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-075942-C837-UnitCircleBoundsForTheAbsoluteCoefficientSumOfPolynomialPowers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $Q\\in\\mathbb C[x]$ be a nonzero polynomial of degree $d$. Put $M=\\max_{|z|=1}|Q(z)|$ and $L_n=\\sum_{k=0}^{dn}|[x^k]Q(x)^n|$. Then $M>0$, and for every integer $n\\ge0$, $M^n\\le L_n\\le\\sqrt{dn+1}\\,M^n$. In particular $\\lim_{n\\to\\infty}L_n^{1/n}=M$.",
+          "title": "Unit-circle bounds for the absolute coefficient sum of polynomial powers",
+          "value": "It reduces every root-limit question about absolute coefficient sums of powers of a polynomial to computing a unit-circle maximum, and gives a self-contained finite-degree form of Baishanski's coefficient-norm limit with an explicit prefactor.\n\nThe lower bound follows from the triangle inequality: the absolute coefficient sum of a power of the polynomial is at least the maximum modulus of that power on the unit circle, which is the same power of the maximum modulus of the polynomial. For the upper bound, Parseval's identity shows that the sum of the squared moduli of the coefficients of the power equals the average over the unit circle of the modulus of the polynomial raised to twice the exponent, which is at most the maximum modulus raised to twice the exponent, and Cauchy–Schwarz over the coefficients, whose number is one more than the product of the degree and the exponent, bounds the absolute coefficient sum by the product of the square root of that number and the corresponding power of the maximum modulus. Positivity of the maximum modulus holds because a nonzero polynomial has finitely many zeros. The limit follows because the root, of order the exponent, of that square root tends to 1."
+        },
+        "zh": {
+          "statement": "设 $Q\\in\\mathbb C[x]$ 为 $d$ 次非零多项式。令 $M=\\max_{|z|=1}|Q(z)|$,$L_n=\\sum_{k=0}^{dn}|[x^k]Q(x)^n|$。则 $M>0$,且对每个整数 $n\\ge0$ 有 $M^n\\le L_n\\le\\sqrt{dn+1}\\,M^n$。特别地,$\\lim_{n\\to\\infty}L_n^{1/n}=M$。",
+          "title": "多项式幂的系数绝对值之和的单位圆估计",
+          "value": "它把多项式幂的绝对系数和的任何根极限问题归结为计算单位圆上的最大值,并给出带显式前因子的、有限次数形式的 Baishanski 系数范数极限的自足版本。\n\n下界由三角不等式得出:多项式某次幂的系数绝对值之和不小于该幂在单位圆上的最大模,而后者等于多项式最大模的同次幂。上界方面,Parseval 恒等式表明该幂各系数模的平方和等于多项式的模的两倍指数次幂在单位圆上的平均值,它不超过最大模的两倍指数次幂;再对全部系数(个数为次数乘指数再加一)用 Cauchy–Schwarz 不等式,即知系数绝对值之和不超过该个数的平方根乘以最大模的相应次幂。非零多项式只有有限个零点,故最大模为正。由于该平方根开以指数为次数的方根后趋于 1,即得极限。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 91–100",
+        "path": "README.md",
+        "prior_credit": "Proved by Haobo Ma and Wenlin Zhang. The note describes it as a direct Parseval–Cauchy–Schwarz proof of the polynomial case of Baishanski's stated limit (1999, §28.1); it is also classical, going back to Girard (1971).",
+        "revision": "fe085a0a757085de570ab5c7247ec7f5ab643c48",
+        "sha256": "f745a578531bd9bc908fdad6d14763299d3b228eb471f94f51db7ef43a42d952"
+      },
+      "state": "preparing",
+      "target_digest": "cd7f18bd9e86564f24e33be09e6cbba668df573aab08b63cae6b7e2c02d19ab6"
+    }
+  }
 }
