@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $Q\\in\\mathbb C[x]$ be a nonzero polynomial of degree $d$. Put $M=\\max_{|z|=1}|Q(z)|$ and $L_n=\\sum_{k=0}^{dn}|[x^k]Q(x)^n|$. Then $M>0$, and for every integer $n\\ge0$, $M^n\\le L_n\\le\\sqrt{dn+1}\\,M^n$. In particular $\\lim_{n\\to\\infty}L_n^{1/n}=M$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen Polynomial Filter Topology\n\ndef wishpool_target_prop : Prop :=\n  ∀ Q : Polynomial ℂ, Q ≠ 0 →\n    let d : ℕ := Q.natDegree\n    -- Source: $M=\\max_{|z|=1}|Q(z)|$ (the maximum exists by compactness, so it equals the supremum)\n    let M : ℝ := sSup ((fun z : ℂ => ‖Q.eval z‖) '' Metric.sphere (0 : ℂ) 1)\n    -- Source: $L_n=\\sum_{k=0}^{dn}|[x^k]Q(x)^n|$\n    let L : ℕ → ℝ := fun n => ∑ k ∈ Finset.range (d * n + 1), ‖(Q ^ n).coeff k‖\n    0 < M ∧\n    (∀ n : ℕ, M ^ n ≤ L n ∧ L n ≤ Real.sqrt ((d : ℝ) * n + 1) * M ^ n) ∧\n    Tendsto (fun n : ℕ => L n ^ (1 / (n : ℝ))) atTop (𝓝 M)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-fe085a0a757085de570ab5c7247ec7f5ab643c48",
+  "reading": {
+    "en": {
+      "contribution": "The lower bound follows from the triangle inequality: the absolute coefficient sum of a power of the polynomial is at least the maximum modulus of that power on the unit circle, which is the same power of the maximum modulus of the polynomial. For the upper bound, Parseval's identity shows that the sum of the squared moduli of the coefficients of the power equals the average over the unit circle of the modulus of the polynomial raised to twice the exponent, which is at most the maximum modulus raised to twice the exponent, and Cauchy–Schwarz over the coefficients, whose number is one more than the product of the degree and the exponent, bounds the absolute coefficient sum by the product of the square root of that number and the corresponding power of the maximum modulus. Positivity of the maximum modulus holds because a nonzero polynomial has finitely many zeros. The limit follows because the root, of order the exponent, of that square root tends to 1.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang. The note describes it as a direct Parseval–Cauchy–Schwarz proof of the polynomial case of Baishanski's stated limit (1999, §28.1); it is also classical, going back to Girard (1971).",
+      "motivation": "It reduces every root-limit question about absolute coefficient sums of powers of a polynomial to computing a unit-circle maximum, and gives a self-contained finite-degree form of Baishanski's coefficient-norm limit with an explicit prefactor.",
+      "statement": "Let $Q\\in\\mathbb C[x]$ be a nonzero polynomial of degree $d$. Put $M=\\max_{|z|=1}|Q(z)|$ and $L_n=\\sum_{k=0}^{dn}|[x^k]Q(x)^n|$. Then $M>0$, and for every integer $n\\ge0$, $M^n\\le L_n\\le\\sqrt{dn+1}\\,M^n$. In particular $\\lim_{n\\to\\infty}L_n^{1/n}=M$.",
+      "title": "Unit-circle bounds for the absolute coefficient sum of polynomial powers"
+    },
+    "zh": {
+      "contribution": "下界由三角不等式得出:多项式某次幂的系数绝对值之和不小于该幂在单位圆上的最大模,而后者等于多项式最大模的同次幂。上界方面,Parseval 恒等式表明该幂各系数模的平方和等于多项式的模的两倍指数次幂在单位圆上的平均值,它不超过最大模的两倍指数次幂;再对全部系数(个数为次数乘指数再加一)用 Cauchy–Schwarz 不等式,即知系数绝对值之和不超过该个数的平方根乘以最大模的相应次幂。非零多项式只有有限个零点,故最大模为正。由于该平方根开以指数为次数的方根后趋于 1,即得极限。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证明。文中称之为 Baishanski 所述极限(1999,§28.1)在多项式情形的直接 Parseval–Cauchy–Schwarz 证明;该结论也属经典,可追溯到 Girard(1971)。",
+      "motivation": "它把多项式幂的绝对系数和的任何根极限问题归结为计算单位圆上的最大值,并给出带显式前因子的、有限次数形式的 Baishanski 系数范数极限的自足版本。",
+      "statement": "设 $Q\\in\\mathbb C[x]$ 为 $d$ 次非零多项式。令 $M=\\max_{|z|=1}|Q(z)|$,$L_n=\\sum_{k=0}^{dn}|[x^k]Q(x)^n|$。则 $M>0$,且对每个整数 $n\\ge0$ 有 $M^n\\le L_n\\le\\sqrt{dn+1}\\,M^n$。特别地,$\\lim_{n\\to\\infty}L_n^{1/n}=M$。",
+      "title": "多项式幂的系数绝对值之和的单位圆估计"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-075942-C837-UnitCircleBoundsForTheAbsoluteCoefficientSumOfPolynomialPowers",
+  "review_scope": {
+    "boundary_cases": "$n=0$ included (both bounds equal 1). Constant nonzero $Q$ ($d=0$) is included: $L_n=M^n$. The zero polynomial is excluded.",
+    "correspondence": {
+      "conclusion": "$M>0$; $M^n\\le L_n\\le\\sqrt{dn+1}\\,M^n$ for all $n\\ge0$; $\\lim_{n\\to\\infty}L_n^{1/n}=M$.",
+      "correspondence": "The Lean statement quantifies over every nonzero Q : ℂ[X]. It takes d = natDegree, which equals the degree for nonzero Q, and defines M as the sSup of ‖Q.eval z‖ over the unit sphere. The sphere is compact and nonempty and the map is continuous, so this supremum is attained and equals the source's max_{|z|=1}|Q(z)|. L n = ∑_{k=0}^{d n} ‖(Q^n).coeff k‖ matches L_n, and the three conclusions (0 < M, the two-sided bounds with √(d n + 1) for every n ≥ 0, and the root limit) are exactly the Lemma's. The hypothesis Q ≠ 0 is the only assumption in the source; it is satisfiable and none is added. The constant case d = 0 is handled correctly (L_n = M^n).",
+      "definitions": "For a nonzero $Q\\in\\mathbb C[x]$ of degree $d$: $M=\\max_{|z|=1}|Q(z)|$ and $L_n=\\sum_{k=0}^{dn}|[x^k]Q(x)^n|$ (the $\\ell^1$ norm of the coefficient vector of $Q^n$).",
+      "hypotheses": "$Q\\ne0$.",
+      "reviewer": "site-review--XVa-PgvTMr8POZK2-il0mm8-Lt_xEpWH6YyNgMUM5s",
+      "scope": "Original curated target direct-4361168690fbcdeba22c2f40 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $Q\\in\\mathbb C[x]$ be a nonzero polynomial of degree $d$. Put $M=\\max_{|z|=1}|Q(z)|$ and $L_n=\\sum_{k=0}^{dn}|[x^k]Q(x)^n|$. Then $M>0$, and for every integer $n\\ge0$, $M^n\\le L_n\\le\\sqrt{dn+1}\\,M^n$. In particular $\\lim_{n\\to\\infty}L_n^{1/n}=M$."
+    },
+    "dependencies": "Compactness of the unit circle, finiteness of zeros of a nonzero polynomial, triangle inequality, Parseval's identity for trigonometric polynomials, Cauchy–Schwarz, $(dn+1)^{1/(2n)}\\to1$.",
+    "domains": "$Q$ a complex polynomial, $d\\in\\mathbb N$ its degree, $n\\in\\mathbb N$, $z\\in\\mathbb C$ with $|z|=1$.",
+    "nonvacuity": "Any nonzero polynomial, e.g. $Q=1+x-x^3$ (used in the main theorem) or $1+x-mx^2$ (Corollary cor:quadratic).",
+    "preparer": "site-publication-fe085a0a757085de570ab5c7247ec7f5ab643c48",
+    "reviewer": "site-review--XVa-PgvTMr8POZK2-il0mm8-Lt_xEpWH6YyNgMUM5s",
+    "source_sha256": "f745a578531bd9bc908fdad6d14763299d3b228eb471f94f51db7ef43a42d952",
+    "target_digest": "cd7f18bd9e86564f24e33be09e6cbba668df573aab08b63cae6b7e2c02d19ab6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 91–100",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang. The note describes it as a direct Parseval–Cauchy–Schwarz proof of the polynomial case of Baishanski's stated limit (1999, §28.1); it is also classical, going back to Girard (1971).",
+    "revision": "fe085a0a757085de570ab5c7247ec7f5ab643c48",
+    "sha256": "f745a578531bd9bc908fdad6d14763299d3b228eb471f94f51db7ef43a42d952"
+  },
+  "source_digest": "f745a578531bd9bc908fdad6d14763299d3b228eb471f94f51db7ef43a42d952",
+  "sources": {
+    "README.md": {
+      "sha256": "f745a578531bd9bc908fdad6d14763299d3b228eb471f94f51db7ef43a42d952"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial Filter Topology\n\ndef wishpool_target_prop : Prop :=\n  ∀ Q : Polynomial ℂ, Q ≠ 0 →\n    let d : ℕ := Q.natDegree\n    -- Source: $M=\\max_{|z|=1}|Q(z)|$ (the maximum exists by compactness, so it equals the supremum)\n    let M : ℝ := sSup ((fun z : ℂ => ‖Q.eval z‖) '' Metric.sphere (0 : ℂ) 1)\n    -- Source: $L_n=\\sum_{k=0}^{dn}|[x^k]Q(x)^n|$\n    let L : ℕ → ℝ := fun n => ∑ k ∈ Finset.range (d * n + 1), ‖(Q ^ n).coeff k‖\n    0 < M ∧\n    (∀ n : ℕ, M ^ n ≤ L n ∧ L n ≤ Real.sqrt ((d : ℝ) * n + 1) * M ^ n) ∧\n    Tendsto (fun n : ℕ => L n ^ (1 / (n : ℝ))) atTop (𝓝 M)\n",
+    "state": "preparing",
+    "target_digest": "cd7f18bd9e86564f24e33be09e6cbba668df573aab08b63cae6b7e2c02d19ab6"
+  },
+  "target_id": "proposition"
+}
